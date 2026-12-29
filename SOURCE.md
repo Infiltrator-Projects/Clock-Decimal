@@ -20,7 +20,7 @@ Public Common ABI headers retain compatibility declarations. Those declarations 
 
 ## Build and check
 
-Use a C11 compiler, GNU Make and pkg-config; initialise the exact Common submodule recorded by the Makefile. This provider does not require GLib or ICU development packages.
+Use a C11 compiler, GNU Make, pkg-config and the pinned Common submodule. This clock requires no ICU development package.
 
 ```sh
 make
