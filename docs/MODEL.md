@@ -1,42 +1,19 @@
-# French Revolutionary Decimal Clock — computational and historical model
+# Reading the French Revolutionary Decimal Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `decimal` |
-| Resource kind | `clock` |
-| Canonical compiled name | `French Revolutionary Decimal Clock.so` |
-| Intended installation | `/System/Resources/Clocks/French Revolutionary Decimal Clock.so` |
+Each day has ten decimal hours, each hour has 100 decimal minutes, and each minute has 100 decimal seconds. The reading rolls from 9:99:99 to 0:00:00 at local midnight.
 
-## Maintained model
+Local midnight is 0:00:00, conventional noon is 5:00:00, and 18:00 is 7:50:00. When seconds are hidden, 7:50 is the same reading at decimal-minute resolution.
 
-Exact ten-hour × 100-minute × 100-second partition of the local civil day.
+## Calculation
 
-## Historical scope / fidelity limitation
+The clock obtains local microseconds of day using integer arithmetic. It scales the integer day phase by 100000 ticks per 86400000000 microseconds, flooring the displayed tick. Without seconds it uses 1000 ticks per day. The next visible tick is scheduled at the following boundary, rounded upward to a millisecond.
 
-**Implemented interpretation:** French Revolutionary decimal-time arithmetic.
+## Limits
 
-**Fidelity boundary:** No historical Paris mean-time locality is embedded in this ID.
+This implementation uses the supplied civil offset, not historical Paris mean time. It does not require geographic coordinates. It is not a reconstruction of historical local timekeeping or a separate astronomical day.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+The notation follows French Revolutionary decimal-time arithmetic. It is distinct from the French Republican date calendar and can be selected independently of that calendar.
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source copy status
-
-The initial extraction copied the model-specific implementation and required helpers into this repository. The current build uses the provider-specific implementation and authoritative Common submodule; the copy results below remain historical evidence. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
