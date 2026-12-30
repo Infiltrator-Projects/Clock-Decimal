@@ -1,26 +1,27 @@
 # French Revolutionary Decimal Clock
 
-This clock represents a local civil day on a decimal scale, rather than the conventional 24-hour clock. It is a time display, not a change to the underlying timestamp.
+French revolutionary decimal time divided a day into ten hours, each of one hundred minutes of one hundred seconds. This reform of the dial was separable from the Republican calendar. The present resource applies the arithmetic to the caller’s local day.
 
-Local midnight is 0:00:00, conventional noon is 5:00:00, and 18:00 is 7:50:00. When seconds are hidden, 7:50 is the same reading at decimal-minute resolution.
+The InfiltratorOS clock resource `decimal` implements the [French Revolutionary Decimal Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-## Version 1.0.15
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-The review reproduced no clock-specific defect in the previous build. The rewrite retains the documented display rules and checks refresh boundaries, failed calls and short output buffers.
+## Build and verify
 
-This freestanding C++20 module implements the existing version 1 clock interface. It has no dynamic imports, startup constructors or runtime library dependencies. The pinned Common checkout supplies the public interface, test loader and packaging helpers. Neither build requires ICU.
-
-## Build and test
-
-Use a Linux checkout with Git, GNU Make, GCC and G++ with C++20 support, binutils, Bash and dpkg.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
-git submodule update --init --recursive
-make -j4 check
-make -j4 audit-authorities
-make -j4 sanitise
+make -j2
+make check
+make audit-authorities
+make sanitise
 ```
 
-Use `make deb` for portable amd64 and `make native-deb` for a trained native package. The release workflow tests rewrite branches. Publication runs only on main.
+The portable resource is `build/French Revolutionary Decimal Clock.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-[Illustrated guide](docs/GUIDE.pdf) · [Clock model](docs/MODEL.md) · [Benchmarks](docs/COMPARISON.md) · [Verification](docs/VALIDATION.md) · [Packaging](docs/PACKAGING.md) · [Source history](SOURCE.md)
+## Model boundary
+
+This is a wall reading for the supplied offset. The calling system resolves the zone at the instant and handles forward gaps and repeated hours. Two instants can have the same face during a rollback. A time string alone cannot identify the original instant.

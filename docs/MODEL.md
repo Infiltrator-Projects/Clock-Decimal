@@ -1,19 +1,7 @@
-# Reading the French Revolutionary Decimal Clock
+# French Revolutionary Decimal Clock · model
 
-Each day has ten decimal hours, each hour has 100 decimal minutes, and each minute has 100 decimal seconds. The reading rolls from 9:99:99 to 0:00:00 at local midnight.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-Local midnight is 0:00:00, conventional noon is 5:00:00, and 18:00 is 7:50:00. When seconds are hidden, 7:50 is the same reading at decimal-minute resolution.
+French revolutionary decimal time divided a day into ten hours, each of one hundred minutes of one hundred seconds. This reform of the dial was separable from the Republican calendar. The present resource applies the arithmetic to the caller’s local day.
 
-## Calculation
-
-The clock obtains local microseconds of day using integer arithmetic. It scales the integer day phase by 100000 ticks per 86400000000 microseconds, flooring the displayed tick. Without seconds it uses 1000 ticks per day. The next visible tick is scheduled at the following boundary, rounded upward to a millisecond.
-
-## Limits
-
-This implementation uses the supplied civil offset, not historical Paris mean time. It does not require geographic coordinates. It is not a reconstruction of historical local timekeeping or a separate astronomical day.
-
-## Background
-
-The notation follows French Revolutionary decimal-time arithmetic. It is distinct from the French Republican date calendar and can be selected independently of that calendar.
-
-The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
+Use 100000 equal steps per day in fine mode. One step lasts 864000 microseconds, a minute 86.4 ordinary seconds, an hour 8640 seconds. Decompose the index into hours by division by 10000, minutes by division by 100 modulo 100 and seconds modulo 100. In coarse mode retain only the first 1000 steps. The phase fraction is (10000h+100m+s)/100000.
