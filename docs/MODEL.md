@@ -1,6 +1,6 @@
 # French Revolutionary Decimal Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 French revolutionary decimal time divided a day into ten hours, each of one hundred minutes of one hundred seconds. This reform of the dial was separable from the Republican calendar. The present resource applies the arithmetic to the caller’s local day.
 
