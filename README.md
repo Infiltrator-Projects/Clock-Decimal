@@ -2,9 +2,9 @@
 
 French revolutionary decimal time divided a day into ten hours, each of one hundred minutes of one hundred seconds. This reform of the dial was separable from the Republican calendar. The present resource applies the arithmetic to the caller’s local day.
 
-The InfiltratorOS clock resource `decimal` implements the rules in the [French Revolutionary Decimal Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS clock resource `decimal` implements the rules in the [French Revolutionary Decimal Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=12) from page 12
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=12) from page 12
 - [Source history](SOURCE.md)
 
 ## Build and verify
