@@ -31,8 +31,8 @@
   ],
   "runtime_dependencies": [],
   "installed_files": [
-    "/System/Resources/Clocks/French Revolutionary Decimal Clock.so",
-    "/System/Resources/Documentation/Clock-Decimal.pdf"
+    "/System/Libraries/Clocks/French Revolutionary Decimal.so",
+    "/System/Resources/Manuals/Clocks/French Revolutionary Decimal.pdf"
   ],
   "source_origin": "8d60662114e3052380f6f88ad3cacd9732ae7131"
 }

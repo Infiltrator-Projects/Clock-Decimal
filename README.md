@@ -23,3 +23,7 @@ The portable resource is `build/French Revolutionary Decimal Clock.so`. Use `mak
 ## Model boundary
 
 This is a wall reading for the supplied offset. The calling system resolves the zone at the instant and handles forward gaps and repeated hours. Two instants can have the same face during a rollback. A time string alone cannot identify the original instant.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/French Revolutionary Decimal.so` and `/System/Resources/Manuals/Clocks/French Revolutionary Decimal.pdf`. The package identifier remains `clock-decimal`.
